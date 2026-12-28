@@ -1,0 +1,302 @@
+[
+ {
+  "hanzi": "你好",
+  "pinyin": "nǐ hǎo",
+  "english": "hello"
+ },
+ {
+  "hanzi": "谢谢",
+  "pinyin": "xièxie",
+  "english": "thank you"
+ },
+ {
+  "hanzi": "再见",
+  "pinyin": "zàijiàn",
+  "english": "goodbye"
+ },
+ {
+  "hanzi": "请",
+  "pinyin": "qǐng",
+  "english": "please; to invite"
+ },
+ {
+  "hanzi": "对不起",
+  "pinyin": "duìbuqǐ",
+  "english": "sorry"
+ },
+ {
+  "hanzi": "我",
+  "pinyin": "wǒ",
+  "english": "I; me"
+ },
+ {
+  "hanzi": "你",
+  "pinyin": "nǐ",
+  "english": "you"
+ },
+ {
+  "hanzi": "他",
+  "pinyin": "tā",
+  "english": "he; him"
+ },
+ {
+  "hanzi": "她",
+  "pinyin": "tā",
+  "english": "she; her"
+ },
+ {
+  "hanzi": "我们",
+  "pinyin": "wǒmen",
+  "english": "we; us"
+ },
+ {
+  "hanzi": "是",
+  "pinyin": "shì",
+  "english": "to be"
+ },
+ {
+  "hanzi": "不",
+  "pinyin": "bù",
+  "english": "no; not"
+ },
+ {
+  "hanzi": "好",
+  "pinyin": "hǎo",
+  "english": "good"
+ },
+ {
+  "hanzi": "大",
+  "pinyin": "dà",
+  "english": "big"
+ },
+ {
+  "hanzi": "小",
+  "pinyin": "xiǎo",
+  "english": "small"
+ },
+ {
+  "hanzi": "多",
+  "pinyin": "duō",
+  "english": "many; much"
+ },
+ {
+  "hanzi": "少",
+  "pinyin": "shǎo",
+  "english": "few; little"
+ },
+ {
+  "hanzi": "人",
+  "pinyin": "rén",
+  "english": "person"
+ },
+ {
+  "hanzi": "朋友",
+  "pinyin": "péngyou",
+  "english": "friend"
+ },
+ {
+  "hanzi": "老师",
+  "pinyin": "lǎoshī",
+  "english": "teacher"
+ },
+ {
+  "hanzi": "学生",
+  "pinyin": "xuésheng",
+  "english": "student"
+ },
+ {
+  "hanzi": "学习",
+  "pinyin": "xuéxí",
+  "english": "to study; to learn"
+ },
+ {
+  "hanzi": "学校",
+  "pinyin": "xuéxiào",
+  "english": "school"
+ },
+ {
+  "hanzi": "中国",
+  "pinyin": "Zhōngguó",
+  "english": "China"
+ },
+ {
+  "hanzi": "中文",
+  "pinyin": "Zhōngwén",
+  "english": "Chinese language"
+ },
+ {
+  "hanzi": "汉字",
+  "pinyin": "Hànzì",
+  "english": "Chinese character"
+ },
+ {
+  "hanzi": "书",
+  "pinyin": "shū",
+  "english": "book"
+ },
+ {
+  "hanzi": "水",
+  "pinyin": "shuǐ",
+  "english": "water"
+ },
+ {
+  "hanzi": "茶",
+  "pinyin": "chá",
+  "english": "tea"
+ },
+ {
+  "hanzi": "米饭",
+  "pinyin": "mǐfàn",
+  "english": "cooked rice"
+ },
+ {
+  "hanzi": "吃",
+  "pinyin": "chī",
+  "english": "to eat"
+ },
+ {
+  "hanzi": "喝",
+  "pinyin": "hē",
+  "english": "to drink"
+ },
+ {
+  "hanzi": "看",
+  "pinyin": "kàn",
+  "english": "to look; to read"
+ },
+ {
+  "hanzi": "听",
+  "pinyin": "tīng",
+  "english": "to listen"
+ },
+ {
+  "hanzi": "说",
+  "pinyin": "shuō",
+  "english": "to speak; to say"
+ },
+ {
+  "hanzi": "读",
+  "pinyin": "dú",
+  "english": "to read aloud"
+ },
+ {
+  "hanzi": "写",
+  "pinyin": "xiě",
+  "english": "to write"
+ },
+ {
+  "hanzi": "买",
+  "pinyin": "mǎi",
+  "english": "to buy"
+ },
+ {
+  "hanzi": "去",
+  "pinyin": "qù",
+  "english": "to go"
+ },
+ {
+  "hanzi": "来",
+  "pinyin": "lái",
+  "english": "to come"
+ },
+ {
+  "hanzi": "喜欢",
+  "pinyin": "xǐhuan",
+  "english": "to like"
+ },
+ {
+  "hanzi": "爱",
+  "pinyin": "ài",
+  "english": "to love"
+ },
+ {
+  "hanzi": "工作",
+  "pinyin": "gōngzuò",
+  "english": "work; to work"
+ },
+ {
+  "hanzi": "家",
+  "pinyin": "jiā",
+  "english": "home; family"
+ },
+ {
+  "hanzi": "妈妈",
+  "pinyin": "māma",
+  "english": "mother"
+ },
+ {
+  "hanzi": "爸爸",
+  "pinyin": "bàba",
+  "english": "father"
+ },
+ {
+  "hanzi": "今天",
+  "pinyin": "jīntiān",
+  "english": "today"
+ },
+ {
+  "hanzi": "明天",
+  "pinyin": "míngtiān",
+  "english": "tomorrow"
+ },
+ {
+  "hanzi": "昨天",
+  "pinyin": "zuótiān",
+  "english": "yesterday"
+ },
+ {
+  "hanzi": "现在",
+  "pinyin": "xiànzài",
+  "english": "now"
+ },
+ {
+  "hanzi": "时候",
+  "pinyin": "shíhou",
+  "english": "time; moment"
+ },
+ {
+  "hanzi": "钱",
+  "pinyin": "qián",
+  "english": "money"
+ },
+ {
+  "hanzi": "医院",
+  "pinyin": "yīyuàn",
+  "english": "hospital"
+ },
+ {
+  "hanzi": "商店",
+  "pinyin": "shāngdiàn",
+  "english": "shop"
+ },
+ {
+  "hanzi": "飞机",
+  "pinyin": "fēijī",
+  "english": "airplane"
+ },
+ {
+  "hanzi": "出租车",
+  "pinyin": "chūzūchē",
+  "english": "taxi"
+ },
+ {
+  "hanzi": "天气",
+  "pinyin": "tiānqì",
+  "english": "weather"
+ },
+ {
+  "hanzi": "热",
+  "pinyin": "rè",
+  "english": "hot"
+ },
+ {
+  "hanzi": "冷",
+  "pinyin": "lěng",
+  "english": "cold"
+ },
+ {
+  "hanzi": "高兴",
+  "pinyin": "gāoxìng",
+  "english": "happy; glad"
+ }
+]
