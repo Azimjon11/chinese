@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "import-dictionary": "node scripts/import-cedict.mjs",
+    "import-frequency": "node scripts/import-frequency.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { gradeCard, toggleCard, useCards, type Grade } from "../lib/cards";
+import { wordKey } from "../lib/dictionary";
 import { canSpeak, speak } from "../lib/speak";
 import { t } from "../lib/strings";
 
@@ -20,12 +21,12 @@ export default function Flashcards() {
     );
 
   const card = extra.length
-    ? cards.find((c) => c.hanzi === extra[0])
+    ? cards.find((c) => wordKey(c) === extra[0])
     : cards.filter((c) => c.due <= Date.now()).sort((a, b) => a.due - b.due)[0];
 
   const grade = (g: Grade) => {
     if (!card) return;
-    gradeCard(card.hanzi, g);
+    gradeCard(wordKey(card), g);
     setExtra((x) => x.slice(1));
     setFlipped(false);
   };
@@ -53,15 +54,15 @@ export default function Flashcards() {
       ) : (
         <div className="panel text-center">
           <p className="mb-4">{t.done}</p>
-          <button className="btn" onClick={() => setExtra(cards.map((c) => c.hanzi))}>{t.practiseAll}</button>
+          <button className="btn" onClick={() => setExtra(cards.map(wordKey))}>{t.practiseAll}</button>
         </div>
       )}
       <h2 className="mt-8 mb-2 px-2 text-sm font-medium text-stone-500">{t.myWords}</h2>
       <ul className="panel divide-y divide-stone-100">
         {cards.map((c) => (
-          <li key={c.hanzi} className="flex items-center justify-between gap-3 py-2">
+          <li key={wordKey(c)} className="flex items-center justify-between gap-3 py-2">
             <span><span lang="zh-CN" className="text-lg">{c.hanzi}</span> <span className="text-sm text-stone-500">{c.english}</span></span>
-            <button className="text-sm text-stone-400" onClick={() => { toggleCard(c); setExtra((x) => x.filter((h) => h !== c.hanzi)); }}>{t.remove}</button>
+            <button className="text-sm text-stone-400" onClick={() => { toggleCard(c); setExtra((x) => x.filter((h) => h !== wordKey(c))); }}>{t.remove}</button>
           </li>
         ))}
       </ul>

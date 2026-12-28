@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { Word } from "./dictionary";
+import { wordKey, type Word } from "./dictionary";
 
 export interface Card extends Word { due: number; interval: number; ease: number }
 export type Grade = "again" | "hard" | "good" | "easy";
@@ -30,15 +30,15 @@ export function useCards() {
 }
 
 export function toggleCard(w: Word) {
-  save(cards.some((c) => c.hanzi === w.hanzi)
-    ? cards.filter((c) => c.hanzi !== w.hanzi)
+  save(cards.some((c) => wordKey(c) === wordKey(w))
+    ? cards.filter((c) => wordKey(c) !== wordKey(w))
     : [...cards, { ...w, due: Date.now(), interval: 0, ease: 2.5 }]);
 }
 
 /** Simple spaced repetition: harder answers come back sooner. */
-export function gradeCard(hanzi: string, g: Grade) {
+export function gradeCard(key: string, g: Grade) {
   save(cards.map((c) => {
-    if (c.hanzi !== hanzi) return c;
+    if (wordKey(c) !== key) return c;
     if (g === "again") return { ...c, interval: 0, ease: Math.max(1.3, c.ease - 0.2), due: Date.now() + 5 * 60_000 };
     const ease = Math.max(1.3, c.ease + (g === "easy" ? 0.15 : g === "hard" ? -0.15 : 0));
     const interval = c.interval === 0

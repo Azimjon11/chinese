@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCards } from "../lib/cards";
-import { ALL_WORDS, type Word } from "../lib/dictionary";
+import { STARTER_WORDS, wordKey, type Word } from "../lib/dictionary";
 import { buildQuiz, type Question } from "../lib/quiz";
 import { t } from "../lib/strings";
 
@@ -12,7 +12,7 @@ export default function Quiz() {
   const [picked, setPicked] = useState<string | null>(null);
   const [missed, setMissed] = useState<Word[]>([]);
 
-  const start = () => { setQuestions(buildQuiz(cards, ALL_WORDS)); setI(0); setPicked(null); setMissed([]); };
+  const start = () => { setQuestions(buildQuiz(cards, STARTER_WORDS)); setI(0); setPicked(null); setMissed([]); };
 
   if (cards.length === 0)
     return (
@@ -34,7 +34,7 @@ export default function Quiz() {
         {missed.length > 0 && (
           <div className="my-4">
             <p className="mb-2 text-sm text-stone-500">{t.missed}</p>
-            {missed.map((w) => <p key={w.hanzi}><span lang="zh-CN">{w.hanzi}</span> · {w.pinyin} · {w.english}</p>)}
+            {missed.map((w) => <p key={wordKey(w)}><span lang="zh-CN">{w.hanzi}</span> · {w.pinyin} · {w.english}</p>)}
           </div>
         )}
         <button className="btn" onClick={start}>{t.restart}</button>
