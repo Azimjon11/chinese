@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { searchDictionary, STARTER_WORDS, wordKey, type Word } from "../lib/dictionary";
 import { toggleCard, useCards } from "../lib/cards";
 import { canSpeak, speak } from "../lib/speak";
 import { t } from "../lib/strings";
+const WritingPanel = lazy(() => import("../components/WritingPanel"));
 
 export default function Dictionary() {
   const [q, setQ] = useState("");
+  const [writing, setWriting] = useState<Word | null>(null);
   const saved = new Set(useCards().map(wordKey));
   const [results, setResults] = useState<Word[]>(STARTER_WORDS);
   const [status, setStatus] = useState<"ready" | "loading" | "error">("ready");
@@ -31,11 +33,12 @@ export default function Dictionary() {
       <ul className="mt-4 space-y-2">
         {results.map((w) => (
           <li key={wordKey(w)} className="panel flex items-center gap-3">
-            <div className="min-w-0 flex-1">
+            <button className="min-w-0 flex-1 text-left" onClick={() => setWriting(w)} aria-label={`${t.writing}: ${w.hanzi}`}>
               <span className="text-2xl" lang="zh-CN">{w.hanzi}</span>
               <span className="ml-2 text-emerald-700">{w.pinyin}</span>
-              <div className="text-sm text-stone-600">{w.english}</div>
-            </div>
+              <span className="block text-sm text-stone-600">{w.english}</span>
+              <span className="text-xs text-emerald-700">✍️ {t.write}</span>
+            </button>
             {canSpeak && <button className="btn-soft" onClick={() => speak(w.hanzi)} aria-label={`${t.listen}: ${w.hanzi}`}>🔊</button>}
             <button className={saved.has(wordKey(w)) ? "btn-soft" : "btn"} onClick={() => toggleCard(w)}>
               {saved.has(wordKey(w)) ? t.added : t.add}
@@ -43,6 +46,7 @@ export default function Dictionary() {
           </li>
         ))}
       </ul>
+      {writing && <Suspense fallback={null}><WritingPanel word={writing} onClose={() => setWriting(null)} /></Suspense>}
       <p className="mt-6 text-center text-xs text-stone-400">{t.credit}</p>
     </>
   );

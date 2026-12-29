@@ -4,13 +4,17 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copy-stroke-data.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/copy-stroke-data.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "import-dictionary": "node scripts/import-cedict.mjs",
     "import-frequency": "node scripts/import-frequency.mjs"
   },
   "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"

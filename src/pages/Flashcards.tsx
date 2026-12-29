@@ -1,15 +1,17 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import { gradeCard, toggleCard, useCards, type Grade } from "../lib/cards";
-import { wordKey } from "../lib/dictionary";
+import { wordKey, type Word } from "../lib/dictionary";
 import { canSpeak, speak } from "../lib/speak";
 import { t } from "../lib/strings";
+const WritingPanel = lazy(() => import("../components/WritingPanel"));
 
 const GRADES: Grade[] = ["again", "hard", "good", "easy"];
 
 export default function Flashcards() {
   const cards = useCards();
   const [flipped, setFlipped] = useState(false);
+  const [writing, setWriting] = useState<Word | null>(null);
   const [extra, setExtra] = useState<string[]>([]); // "practise all" queue
 
   if (cards.length === 0)
@@ -44,7 +46,10 @@ export default function Flashcards() {
               </>
             ) : <span className="text-sm text-stone-400">{t.show}</span>}
           </button>
-          {canSpeak && <div className="mt-3 text-center"><button className="btn-soft" onClick={() => speak(card.hanzi)}>🔊 {t.listen}</button></div>}
+          <div className="mt-3 flex justify-center gap-2">
+            {canSpeak && <button className="btn-soft" onClick={() => speak(card.hanzi)}>🔊 {t.listen}</button>}
+            <button className="btn-soft" onClick={() => setWriting(card)}>✍️ {t.write}</button>
+          </div>
           {flipped && (
             <div className="mt-3 grid grid-cols-4 gap-2">
               {GRADES.map((g) => <button key={g} className="btn-soft" onClick={() => grade(g)}>{t[g]}</button>)}
@@ -57,6 +62,7 @@ export default function Flashcards() {
           <button className="btn" onClick={() => setExtra(cards.map(wordKey))}>{t.practiseAll}</button>
         </div>
       )}
+      {writing && <Suspense fallback={null}><WritingPanel word={writing} onClose={() => setWriting(null)} /></Suspense>}
       <h2 className="mt-8 mb-2 px-2 text-sm font-medium text-stone-500">{t.myWords}</h2>
       <ul className="panel divide-y divide-stone-100">
         {cards.map((c) => (
