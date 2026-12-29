@@ -20,5 +20,17 @@ export async function searchDictionary(query: string, signal?: AbortSignal): Pro
     signal,
   });
   if (!res.ok) throw new Error(`Search failed (${res.status})`);
-  return res.json();
+  return mergeDuplicates(await res.json());
+}
+
+/** The dictionary can list one word twice (e.g. two traditional forms: 游 and 遊).
+ *  Show it once, with all meanings, so every key on screen is unique. */
+export function mergeDuplicates(words: Word[]): Word[] {
+  const byKey = new Map<string, Word>();
+  for (const w of words) {
+    const old = byKey.get(wordKey(w));
+    if (!old) byKey.set(wordKey(w), { ...w });
+    else old.english = [...new Set([...old.english.split("; "), ...w.english.split("; ")])].join("; ");
+  }
+  return [...byKey.values()];
 }
