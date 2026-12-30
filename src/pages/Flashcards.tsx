@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { gradeCard, toggleCard, useCards, type Grade } from "../lib/cards";
 import { wordKey, type Word } from "../lib/dictionary";
 import { canSpeak, speak } from "../lib/speak";
+import { record } from "../lib/stats";
 import { t } from "../lib/strings";
 const WritingPanel = lazy(() => import("../components/WritingPanel"));
 
@@ -29,6 +30,7 @@ export default function Flashcards() {
   const grade = (g: Grade) => {
     if (!card) return;
     gradeCard(wordKey(card), g);
+    record("review");
     setExtra((x) => x.slice(1));
     setFlipped(false);
   };

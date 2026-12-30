@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useCards } from "../lib/cards";
 import { STARTER_WORDS, wordKey, type Word } from "../lib/dictionary";
 import { buildQuiz, type Question } from "../lib/quiz";
+import { record } from "../lib/stats";
 import { t } from "../lib/strings";
 
 export default function Quiz() {
@@ -44,6 +45,7 @@ export default function Quiz() {
   const choose = (o: string) => {
     if (picked) return;
     setPicked(o);
+    record(o === q.word.english ? "correct" : "wrong");
     if (o !== q.word.english) setMissed((m) => [...m, q.word]);
   };
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import HanziWriter from "hanzi-writer";
 import type { Word } from "../lib/dictionary";
+import { record } from "../lib/stats";
 import { t } from "../lib/strings";
 
 const loadChar = (char: string) =>
@@ -45,7 +46,10 @@ export default function WritingPanel({ word, onClose }: { word: Word; onClose: (
     setMessage(t.drawHint);
     writer.current?.quiz({
       showHintAfterMisses: 2,
-      onComplete: ({ totalMistakes }) => setMessage(`${t.wellDone} ${t.mistakes}: ${totalMistakes}`),
+      onComplete: ({ totalMistakes }) => {
+        record("written");
+        setMessage(`${t.wellDone} ${t.mistakes}: ${totalMistakes}`);
+      },
     });
   };
 
